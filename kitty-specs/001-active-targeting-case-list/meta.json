@@ -1,0 +1,8 @@
+{
+  "feature_number": "001",
+  "slug": "001-active-targeting-case-list",
+  "friendly_name": "Active Targeting Case List",
+  "mission": "software-dev",
+  "source_description": "A way for a targeting analyst to view all active targeting cases and select a case to work on. Each targeting case relates to one individual due to arrive at the border of a country. The targeting analyst should be able to see at a glance the name of an individual, nationality, risk score for the individual, arrival date and time, departure port, arrival port in order to select the best case to work on.",
+  "created_at": "2026-01-20T18:45:00Z"
+}

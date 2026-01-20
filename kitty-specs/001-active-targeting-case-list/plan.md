@@ -1,108 +1,106 @@
-# Implementation Plan: [FEATURE]
-*Path: [templates/plan-template.md](templates/plan-template.md)*
+# Implementation Plan: Active Targeting Case List
 
-
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
-**Input**: Feature specification from `/kitty-specs/[###-feature-name]/spec.md`
-
-**Note**: This template is filled in by the `/spec-kitty.plan` command. See `.kittify/templates/commands/plan.md` for the execution workflow.
-
-The planner will not begin until all planning questions have been answered—capture those answers in this document before progressing to later phases.
+**Branch**: `001-active-targeting-case-list` | **Date**: 2026-01-20 | **Spec**: [spec.md](./spec.md)
+**Input**: Feature specification from `/kitty-specs/001-active-targeting-case-list/spec.md`
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+Build a case list view for targeting analysts to view and select active targeting cases. The implementation uses React 18 with TypeScript, custom table components (no UI library), and mock data services designed for easy API integration later.
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
-
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: TypeScript 4.9+ with React 18
+**Primary Dependencies**: React 18, React Router (for navigation)
+**Storage**: Mock data service (API-ready interfaces for future integration)
+**Testing**: Jest with React Testing Library, 80% coverage target
+**Target Platform**: Web browser (Docker/Kubernetes deployment)
+**Project Type**: Web frontend (UI-first, mock data)
+**Performance Goals**: LCP < 2.5s, FID < 100ms, CLS < 0.1 (per constitution); list loads < 2s (per spec SC-004)
+**Constraints**: Case selection within 10 seconds (SC-001), no horizontal scroll for case data (SC-002)
+**Scale/Scope**: Single feature - list view with sorting and navigation to detail view
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+| Requirement | Status | Notes |
+|-------------|--------|-------|
+| TypeScript 4.9+ with React 18 | ✅ PASS | Using as specified |
+| Strict TypeScript configuration | ✅ PASS | Will enable strict mode |
+| Jest for unit/integration testing | ✅ PASS | Using Jest + RTL |
+| 80% line coverage target | ✅ PASS | Coverage target set |
+| Tests for all new features | ✅ PASS | Test plan included |
+| Core Web Vitals targets | ✅ PASS | LCP/FID/CLS targets noted |
+| Docker-only deployment | ✅ PASS | Docker build planned |
+| Environment configuration via env vars | ✅ PASS | API URLs via env vars |
+
+**Gate Status**: PASSED - No violations
 
 ## Project Structure
 
 ### Documentation (this feature)
 
 ```
-kitty-specs/[###-feature]/
-├── plan.md              # This file (/spec-kitty.plan command output)
-├── research.md          # Phase 0 output (/spec-kitty.plan command)
-├── data-model.md        # Phase 1 output (/spec-kitty.plan command)
-├── quickstart.md        # Phase 1 output (/spec-kitty.plan command)
-├── contracts/           # Phase 1 output (/spec-kitty.plan command)
-└── tasks.md             # Phase 2 output (/spec-kitty.tasks command - NOT created by /spec-kitty.plan)
+kitty-specs/001-active-targeting-case-list/
+├── plan.md              # This file
+├── research.md          # Phase 0 output
+├── data-model.md        # Phase 1 output
+├── quickstart.md        # Phase 1 output
+└── tasks.md             # Phase 2 output (created by /spec-kitty.tasks)
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
+├── components/
+│   ├── CaseList/
+│   │   ├── CaseList.tsx           # Main list component
+│   │   ├── CaseList.test.tsx      # Unit tests
+│   │   ├── CaseListRow.tsx        # Individual case row
+│   │   ├── CaseListHeader.tsx     # Sortable column headers
+│   │   ├── EmptyState.tsx         # No cases message
+│   │   └── index.ts               # Barrel export
+│   └── CaseDetail/
+│       ├── CaseDetail.tsx         # Detail view placeholder
+│       ├── CaseDetail.test.tsx    # Unit tests
+│       └── index.ts               # Barrel export
+├── pages/
+│   ├── CaseListPage.tsx           # Page wrapper with routing
+│   └── CaseDetailPage.tsx         # Detail page wrapper
 ├── services/
-├── cli/
-└── lib/
+│   ├── caseService.ts             # API interface (mock implementation)
+│   ├── caseService.test.ts        # Service tests
+│   └── mockData.ts                # Mock case data
+├── types/
+│   └── case.ts                    # TypeScript interfaces
+└── hooks/
+    ├── useCases.ts                # Data fetching hook
+    └── useSorting.ts              # Sorting logic hook
 
 tests/
-├── contract/
 ├── integration/
+│   └── caseListFlow.test.tsx      # E2E user flow tests
 └── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+    └── [co-located with source]
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: Web frontend structure with components, pages, services, types, and hooks directories. Tests co-located with source files for unit tests, separate integration test directory for flow tests.
+
+## Engineering Decisions
+
+| Decision | Choice | Rationale |
+|----------|--------|-----------|
+| Data Layer | Mock service with API-ready interfaces | Allows UI development without backend dependency |
+| UI Approach | Custom React components, native HTML table | Minimal dependencies, full control, easy to test |
+| State Management | React hooks (useState, useEffect) | Simple feature, no need for Redux/Context |
+| Routing | React Router | Standard navigation between list and detail views |
+| Sorting | Client-side with useSorting hook | Mock data is in-memory; hook can be swapped for server-side later |
 
 ## Complexity Tracking
 
-*Fill ONLY if Constitution Check has violations that must be justified*
+*No constitution violations - table empty*
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| - | - | - |
