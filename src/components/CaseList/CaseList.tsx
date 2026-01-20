@@ -3,14 +3,14 @@
  * Uses hooks from WP01 for data fetching and sorting.
  */
 
-import React from 'react';
-import { CaseListHeader } from './CaseListHeader';
+import React, { useState } from 'react';
+import { CaseListHeader, COLUMNS } from './CaseListHeader';
 import { CaseListRow } from './CaseListRow';
 import { EmptyState } from './EmptyState';
 import { useCases } from '../../hooks/useCases';
-import { useSorting } from '../../hooks/useSorting';
+import { useSorting, DEFAULT_SORT } from '../../hooks/useSorting';
 import { toCaseListItem } from '../../utils/caseTransform';
-import { CaseListItem } from '../../types/caseDisplay';
+import { CaseListItem, SortableColumn } from '../../types/caseDisplay';
 
 // Type assertion for useSorting compatibility
 type SortableCaseListItem = CaseListItem & Record<string, unknown>;
@@ -43,6 +43,14 @@ function ErrorState({ message }: { message: string }) {
 }
 
 /**
+ * Get human-readable label for a sort column.
+ */
+function getColumnLabel(column: SortableColumn): string {
+  const col = COLUMNS.find((c) => c.key === column);
+  return col?.label ?? column;
+}
+
+/**
  * Main case list component.
  * Fetches cases, applies sorting, and renders the table.
  *
@@ -50,19 +58,27 @@ function ErrorState({ message }: { message: string }) {
  * - Loading: Shows loading indicator
  * - Error: Shows error message
  * - Empty: Shows empty state message
- * - Data: Renders sorted case table
+ * - Data: Renders sorted case table with toolbar
  */
 export function CaseList({ onCaseSelect }: CaseListProps) {
   const { cases, loading, error } = useCases();
+  const [resetHovered, setResetHovered] = useState(false);
 
   // Transform raw cases to display format
   const displayItems = cases.map(toCaseListItem) as SortableCaseListItem[];
 
   // Apply sorting (default: arrival time asc, risk score desc)
-  const { sortedData, sortConfig, setSortColumn } = useSorting(displayItems);
+  const { sortedData, sortConfig, setSortColumn, resetSort } = useSorting(displayItems);
 
   // Cast back to CaseListItem for component usage
   const sortedCases = sortedData as CaseListItem[];
+
+  // Check if current sort differs from default
+  const isDefaultSort =
+    sortConfig.column === DEFAULT_SORT.column &&
+    sortConfig.direction === DEFAULT_SORT.direction &&
+    sortConfig.secondary?.column === DEFAULT_SORT.secondary?.column &&
+    sortConfig.secondary?.direction === DEFAULT_SORT.secondary?.direction;
 
   if (loading) {
     return <LoadingState />;
@@ -77,21 +93,73 @@ export function CaseList({ onCaseSelect }: CaseListProps) {
   }
 
   return (
-    <table
-      style={{
-        width: '100%',
-        borderCollapse: 'collapse',
-        tableLayout: 'fixed',
-      }}
-      role="grid"
-      aria-label="Active targeting cases"
-    >
-      <CaseListHeader sortConfig={sortConfig} onSortChange={setSortColumn} />
-      <tbody>
-        {sortedCases.map((item) => (
-          <CaseListRow key={item.id} caseItem={item} onClick={onCaseSelect} />
-        ))}
-      </tbody>
-    </table>
+    <div>
+      {/* Toolbar with case count and reset button */}
+      <div style={toolbarStyle}>
+        <span style={{ color: '#666', fontSize: '14px' }}>
+          {sortedCases.length} active case{sortedCases.length !== 1 ? 's' : ''}
+        </span>
+        {!isDefaultSort && (
+          <button
+            onClick={resetSort}
+            onMouseEnter={() => setResetHovered(true)}
+            onMouseLeave={() => setResetHovered(false)}
+            style={{
+              ...resetButtonStyle,
+              backgroundColor: resetHovered ? '#f5f5f5' : 'transparent',
+            }}
+            aria-label="Reset sort to default order"
+          >
+            ↺ Reset Sort
+          </button>
+        )}
+      </div>
+
+      {/* Screen reader announcement for sort changes */}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        style={{ position: 'absolute', left: '-9999px' }}
+      >
+        Sorted by {getColumnLabel(sortConfig.column)},{' '}
+        {sortConfig.direction === 'asc' ? 'ascending' : 'descending'}
+      </div>
+
+      <table
+        style={{
+          width: '100%',
+          borderCollapse: 'collapse',
+          tableLayout: 'fixed',
+        }}
+        role="grid"
+        aria-label="Active targeting cases"
+      >
+        <CaseListHeader sortConfig={sortConfig} onSortChange={setSortColumn} />
+        <tbody>
+          {sortedCases.map((item) => (
+            <CaseListRow key={item.id} caseItem={item} onClick={onCaseSelect} />
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
+
+const toolbarStyle: React.CSSProperties = {
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  marginBottom: '12px',
+  padding: '8px 0',
+};
+
+const resetButtonStyle: React.CSSProperties = {
+  padding: '6px 12px',
+  backgroundColor: 'transparent',
+  border: '1px solid #ccc',
+  borderRadius: '4px',
+  cursor: 'pointer',
+  fontSize: '14px',
+  color: '#666',
+};

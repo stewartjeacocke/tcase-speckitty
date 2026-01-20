@@ -1,10 +1,9 @@
 /**
  * Table header component for the case list.
- * Renders column labels with optional sorting indicators.
- * Sorting click handlers are wired up but full sorting UI enhanced in WP04.
+ * Renders sortable column headers with visual indicators.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { SortableColumn, SortConfig } from '../../types/caseDisplay';
 
 interface CaseListHeaderProps {
@@ -39,9 +38,48 @@ function getSortDirection(
 }
 
 /**
+ * Sort indicator component showing current sort state.
+ * Shows muted ↕ for inactive sortable columns, ↑/↓ for active column.
+ */
+function SortIndicator({ column, sortConfig }: { column: SortableColumn; sortConfig?: SortConfig }) {
+  const isActive = sortConfig?.column === column;
+  const direction = sortConfig?.direction;
+
+  if (!isActive) {
+    return (
+      <span
+        aria-hidden="true"
+        style={{
+          marginLeft: '4px',
+          opacity: 0.3,
+          fontSize: '12px',
+        }}
+      >
+        ↕
+      </span>
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        marginLeft: '4px',
+        fontSize: '12px',
+        fontWeight: 700,
+      }}
+    >
+      {direction === 'asc' ? '↑' : '↓'}
+    </span>
+  );
+}
+
+/**
  * Renders the table header row with sortable column headers.
  */
 export function CaseListHeader({ sortConfig, onSortChange }: CaseListHeaderProps) {
+  const [hoveredColumn, setHoveredColumn] = useState<SortableColumn | null>(null);
+
   return (
     <thead>
       <tr style={{ backgroundColor: '#f5f5f5' }}>
@@ -55,17 +93,28 @@ export function CaseListHeader({ sortConfig, onSortChange }: CaseListHeaderProps
               textAlign: 'left',
               fontWeight: 600,
               borderBottom: '2px solid #ddd',
-              cursor: onSortChange ? 'pointer' : 'default',
+              cursor: 'pointer',
+              userSelect: 'none',
+              transition: 'background-color 0.15s ease',
+              backgroundColor: hoveredColumn === col.key ? '#eee' : '#f5f5f5',
             }}
             onClick={() => onSortChange?.(col.key)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSortChange?.(col.key);
+              }
+            }}
+            onMouseEnter={() => setHoveredColumn(col.key)}
+            onMouseLeave={() => setHoveredColumn(null)}
+            tabIndex={0}
+            role="columnheader"
             aria-sort={getSortDirection(col.key, sortConfig)}
           >
-            {col.label}
-            {sortConfig?.column === col.key && (
-              <span aria-hidden="true" style={{ marginLeft: '4px' }}>
-                {sortConfig.direction === 'asc' ? '↑' : '↓'}
-              </span>
-            )}
+            <span style={{ display: 'flex', alignItems: 'center' }}>
+              {col.label}
+              <SortIndicator column={col.key} sortConfig={sortConfig} />
+            </span>
           </th>
         ))}
       </tr>
