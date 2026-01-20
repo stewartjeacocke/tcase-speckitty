@@ -62,7 +62,7 @@
 - [x] T009 [P] Create CaseListHeader component in `src/components/CaseList/CaseListHeader.tsx`
 - [x] T010 [P] Create CaseListRow component in `src/components/CaseList/CaseListRow.tsx`
 - [x] T011 Create CaseList main component in `src/components/CaseList/CaseList.tsx`
-- [ ] T012 Create CaseListPage in `src/pages/CaseListPage.tsx`
+- [x] T012 Create CaseListPage in `src/pages/CaseListPage.tsx`
 
 ### Implementation Notes
 1. T008, T009, T010 can proceed in parallel (independent components)
