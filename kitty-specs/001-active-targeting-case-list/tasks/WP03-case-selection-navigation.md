@@ -6,12 +6,12 @@ subtasks:
   - "T015"
 title: "User Story 2 - Case Selection & Navigation"
 phase: "Phase 1 - Core Features"
-lane: "doing"
+lane: "done"
 assignee: ""
 agent: "claude-opus-4-5"
 shell_pid: "135727"
-review_status: ""
-reviewed_by: ""
+review_status: "approved"
+reviewed_by: "Stewart Jeacocke"
 dependencies: ["WP01", "WP02"]
 history:
   - timestamp: "2026-01-20T19:28:42Z"
@@ -508,3 +508,4 @@ This creates a worktree based on WP02's completed work.
 - 2026-01-20T19:52:04Z – claude-opus-4-5 – shell_pid=127117 – lane=doing – Started implementation via workflow command
 - 2026-01-20T19:57:22Z – claude-opus-4-5 – shell_pid=127117 – lane=for_review – Moved to for_review
 - 2026-01-20T20:12:51Z – claude-opus-4-5 – shell_pid=135727 – lane=doing – Started review via workflow command
+- 2026-01-20T20:13:32Z – claude-opus-4-5 – shell_pid=135727 – lane=done – Review passed: All 3 subtasks verified. CaseDetail shows comprehensive case info with risk badge and responsive grid. CaseDetailPage fetches by URL param with proper loading/error states and back navigation. App.tsx configures React Router with all required routes. TypeScript compiles. Meets FR-005, SC-003.
