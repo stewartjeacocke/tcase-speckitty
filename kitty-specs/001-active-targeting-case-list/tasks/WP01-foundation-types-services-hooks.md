@@ -10,10 +10,10 @@ subtasks:
   - "T007"
 title: "Foundation - Types, Services & Hooks"
 phase: "Phase 0 - Foundation"
-lane: "for_review"
+lane: "doing"
 assignee: ""
 agent: "claude-opus-4-5"
-shell_pid: "119940"
+shell_pid: "123325"
 review_status: ""
 reviewed_by: ""
 dependencies: []
@@ -514,3 +514,4 @@ No dependencies - this is the starting work package.
 - 2026-01-20T19:28:42Z – system – lane=planned – Prompt generated via /spec-kitty.tasks
 - 2026-01-20T19:35:54Z – claude-opus-4-5 – shell_pid=119940 – lane=doing – Started implementation via workflow command
 - 2026-01-20T19:42:14Z – claude-opus-4-5 – shell_pid=119940 – lane=for_review – Ready for review: All 7 subtasks complete. TypeScript compiles with strict mode. 18 mock cases with edge case coverage (missing fields, identical arrival times). Services and hooks implemented with proper typing.
+- 2026-01-20T19:43:45Z – claude-opus-4-5 – shell_pid=123325 – lane=doing – Started review via workflow command
