@@ -10,10 +10,10 @@ subtasks:
   - "T007"
 title: "Foundation - Types, Services & Hooks"
 phase: "Phase 0 - Foundation"
-lane: "planned"
+lane: "doing"
 assignee: ""
-agent: ""
-shell_pid: ""
+agent: "claude-opus-4-5"
+shell_pid: "119940"
 review_status: ""
 reviewed_by: ""
 dependencies: []
@@ -512,3 +512,4 @@ No dependencies - this is the starting work package.
 ## Activity Log
 
 - 2026-01-20T19:28:42Z – system – lane=planned – Prompt generated via /spec-kitty.tasks
+- 2026-01-20T19:35:54Z – claude-opus-4-5 – shell_pid=119940 – lane=doing – Started implementation via workflow command
