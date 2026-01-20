@@ -58,7 +58,7 @@
 **Estimated Size**: ~400 lines
 
 ### Included Subtasks
-- [ ] T008 [P] Create EmptyState component in `src/components/CaseList/EmptyState.tsx`
+- [x] T008 [P] Create EmptyState component in `src/components/CaseList/EmptyState.tsx`
 - [ ] T009 [P] Create CaseListHeader component in `src/components/CaseList/CaseListHeader.tsx`
 - [ ] T010 [P] Create CaseListRow component in `src/components/CaseList/CaseListRow.tsx`
 - [ ] T011 Create CaseList main component in `src/components/CaseList/CaseList.tsx`
