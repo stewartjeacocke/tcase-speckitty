@@ -6,7 +6,7 @@ subtasks:
   - "T015"
 title: "User Story 2 - Case Selection & Navigation"
 phase: "Phase 1 - Core Features"
-lane: "doing"
+lane: "for_review"
 assignee: ""
 agent: "claude-opus-4-5"
 shell_pid: "127117"
@@ -506,3 +506,4 @@ This creates a worktree based on WP02's completed work.
 
 - 2026-01-20T19:28:42Z – system – lane=planned – Prompt generated via /spec-kitty.tasks
 - 2026-01-20T19:52:04Z – claude-opus-4-5 – shell_pid=127117 – lane=doing – Started implementation via workflow command
+- 2026-01-20T19:57:22Z – claude-opus-4-5 – shell_pid=127117 – lane=for_review – Moved to for_review
