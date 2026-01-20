@@ -8,10 +8,10 @@ subtasks:
   - "T012"
 title: "User Story 1 - Case List Display"
 phase: "Phase 1 - Core Features"
-lane: "planned"
+lane: "doing"
 assignee: ""
-agent: ""
-shell_pid: ""
+agent: "claude-opus-4-5"
+shell_pid: "124512"
 review_status: ""
 reviewed_by: ""
 dependencies: ["WP01"]
@@ -544,3 +544,4 @@ This creates a worktree based on WP01's completed work.
 ## Activity Log
 
 - 2026-01-20T19:28:42Z – system – lane=planned – Prompt generated via /spec-kitty.tasks
+- 2026-01-20T19:46:25Z – claude-opus-4-5 – shell_pid=124512 – lane=doing – Started implementation via workflow command
