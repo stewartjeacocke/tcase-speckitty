@@ -120,7 +120,7 @@
 **Estimated Size**: ~250 lines
 
 ### Included Subtasks
-- [ ] T016 Implement column header click sorting in `CaseListHeader.tsx`
+- [x] T016 Implement column header click sorting in `CaseListHeader.tsx`
 - [ ] T017 Implement sort direction toggle (asc/desc) with visual indicator
 - [ ] T018 Add reset to default sort button/functionality
 
