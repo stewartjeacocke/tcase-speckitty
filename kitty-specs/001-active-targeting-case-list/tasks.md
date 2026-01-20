@@ -23,7 +23,7 @@
 **Estimated Size**: ~350 lines
 
 ### Included Subtasks
-- [ ] T001 Create TypeScript interfaces in `src/types/case.ts`
+- [x] T001 Create TypeScript interfaces in `src/types/case.ts`
 - [ ] T002 [P] Create display types in `src/types/caseDisplay.ts`
 - [ ] T003 [P] Create utility functions in `src/utils/caseTransform.ts`
 - [ ] T004 [P] Create mock data in `src/services/mockData.ts`
