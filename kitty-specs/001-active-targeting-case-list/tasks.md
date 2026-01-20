@@ -122,7 +122,7 @@
 ### Included Subtasks
 - [x] T016 Implement column header click sorting in `CaseListHeader.tsx`
 - [x] T017 Implement sort direction toggle (asc/desc) with visual indicator
-- [ ] T018 Add reset to default sort button/functionality
+- [x] T018 Add reset to default sort button/functionality
 
 ### Implementation Notes
 1. T016 wires up onClick handlers to column headers, calls `setSortConfig`
