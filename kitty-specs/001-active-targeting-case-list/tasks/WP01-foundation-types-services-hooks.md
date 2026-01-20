@@ -10,12 +10,12 @@ subtasks:
   - "T007"
 title: "Foundation - Types, Services & Hooks"
 phase: "Phase 0 - Foundation"
-lane: "doing"
+lane: "done"
 assignee: ""
 agent: "claude-opus-4-5"
 shell_pid: "123325"
-review_status: ""
-reviewed_by: ""
+review_status: "approved"
+reviewed_by: "Stewart Jeacocke"
 dependencies: []
 history:
   - timestamp: "2026-01-20T19:28:42Z"
@@ -515,3 +515,4 @@ No dependencies - this is the starting work package.
 - 2026-01-20T19:35:54Z – claude-opus-4-5 – shell_pid=119940 – lane=doing – Started implementation via workflow command
 - 2026-01-20T19:42:14Z – claude-opus-4-5 – shell_pid=119940 – lane=for_review – Ready for review: All 7 subtasks complete. TypeScript compiles with strict mode. 18 mock cases with edge case coverage (missing fields, identical arrival times). Services and hooks implemented with proper typing.
 - 2026-01-20T19:43:45Z – claude-opus-4-5 – shell_pid=123325 – lane=doing – Started review via workflow command
+- 2026-01-20T19:45:46Z – claude-opus-4-5 – shell_pid=123325 – lane=done – Review passed: All 7 subtasks verified. Types match data-model.md exactly. 18 mock cases with proper edge case coverage (5 missing nationality, 4 missing departure port, 3 missing arrival port, 2 identical arrival times). TypeScript compiles with strict mode. Hooks properly implemented with loading/error states and memoized sorting.
