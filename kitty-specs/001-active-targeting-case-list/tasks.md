@@ -60,7 +60,7 @@
 ### Included Subtasks
 - [x] T008 [P] Create EmptyState component in `src/components/CaseList/EmptyState.tsx`
 - [x] T009 [P] Create CaseListHeader component in `src/components/CaseList/CaseListHeader.tsx`
-- [ ] T010 [P] Create CaseListRow component in `src/components/CaseList/CaseListRow.tsx`
+- [x] T010 [P] Create CaseListRow component in `src/components/CaseList/CaseListRow.tsx`
 - [ ] T011 Create CaseList main component in `src/components/CaseList/CaseList.tsx`
 - [ ] T012 Create CaseListPage in `src/pages/CaseListPage.tsx`
 
