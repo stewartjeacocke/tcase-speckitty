@@ -6,12 +6,12 @@ subtasks:
   - "T018"
 title: "User Story 3 - Sorting Functionality"
 phase: "Phase 2 - Enhanced Features"
-lane: "doing"
+lane: "done"
 assignee: ""
 agent: "claude-opus-4-5"
 shell_pid: "137679"
-review_status: ""
-reviewed_by: ""
+review_status: "approved"
+reviewed_by: "Stewart Jeacocke"
 dependencies: ["WP01", "WP02"]
 history:
   - timestamp: "2026-01-20T19:28:42Z"
@@ -404,3 +404,4 @@ This creates a worktree based on WP02's completed work. WP04 can run in parallel
 - 2026-01-20T20:14:23Z – claude-opus-4-5 – shell_pid=136424 – lane=doing – Started implementation via workflow command
 - 2026-01-20T20:16:26Z – claude-opus-4-5 – shell_pid=136424 – lane=for_review – Ready for review: Sorting functionality complete. CaseListHeader has hover states, keyboard nav, and SortIndicator (↕ inactive, ↑/↓ active). CaseList has toolbar with case count and conditional Reset Sort button. Screen reader aria-live region for sort announcements.
 - 2026-01-20T20:17:01Z – claude-opus-4-5 – shell_pid=137679 – lane=doing – Started review via workflow command
+- 2026-01-20T20:17:50Z – claude-opus-4-5 – shell_pid=137679 – lane=done – Review passed: All 3 subtasks verified. CaseListHeader has hover states, keyboard nav (Tab/Enter/Space), SortIndicator with ↕ inactive and ↑/↓ active indicators. CaseList has toolbar with case count, conditional Reset Sort button using DEFAULT_SORT import, and aria-live screen reader announcements. TypeScript compiles. Meets FR-004.
