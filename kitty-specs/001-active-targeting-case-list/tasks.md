@@ -29,7 +29,7 @@
 - [x] T004 [P] Create mock data in `src/services/mockData.ts`
 - [x] T005 Implement case service in `src/services/caseService.ts`
 - [x] T006 Create `useCases` hook in `src/hooks/useCases.ts`
-- [ ] T007 [P] Create `useSorting` hook in `src/hooks/useSorting.ts`
+- [x] T007 [P] Create `useSorting` hook in `src/hooks/useSorting.ts`
 
 ### Implementation Notes
 1. Start with T001 (core types) as other files depend on these interfaces
