@@ -89,7 +89,7 @@
 **Estimated Size**: ~280 lines
 
 ### Included Subtasks
-- [ ] T013 [P] Create CaseDetail component in `src/components/CaseDetail/CaseDetail.tsx`
+- [x] T013 [P] Create CaseDetail component in `src/components/CaseDetail/CaseDetail.tsx`
 - [ ] T014 Create CaseDetailPage in `src/pages/CaseDetailPage.tsx`
 - [ ] T015 Configure React Router in `src/App.tsx` with routes
 
