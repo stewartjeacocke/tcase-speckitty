@@ -13,3 +13,6 @@
 .github/copilot/
 .kittify/.dashboard
 .worktrees/
+
+# Node.js
+node_modules/
