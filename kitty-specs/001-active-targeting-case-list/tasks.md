@@ -26,7 +26,7 @@
 - [x] T001 Create TypeScript interfaces in `src/types/case.ts`
 - [x] T002 [P] Create display types in `src/types/caseDisplay.ts`
 - [x] T003 [P] Create utility functions in `src/utils/caseTransform.ts`
-- [ ] T004 [P] Create mock data in `src/services/mockData.ts`
+- [x] T004 [P] Create mock data in `src/services/mockData.ts`
 - [ ] T005 Implement case service in `src/services/caseService.ts`
 - [ ] T006 Create `useCases` hook in `src/hooks/useCases.ts`
 - [ ] T007 [P] Create `useSorting` hook in `src/hooks/useSorting.ts`
