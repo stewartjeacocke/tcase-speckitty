@@ -6,10 +6,10 @@ subtasks:
   - "T018"
 title: "User Story 3 - Sorting Functionality"
 phase: "Phase 2 - Enhanced Features"
-lane: "for_review"
+lane: "doing"
 assignee: ""
 agent: "claude-opus-4-5"
-shell_pid: "136424"
+shell_pid: "137679"
 review_status: ""
 reviewed_by: ""
 dependencies: ["WP01", "WP02"]
@@ -403,3 +403,4 @@ This creates a worktree based on WP02's completed work. WP04 can run in parallel
 - 2026-01-20T19:28:42Z – system – lane=planned – Prompt generated via /spec-kitty.tasks
 - 2026-01-20T20:14:23Z – claude-opus-4-5 – shell_pid=136424 – lane=doing – Started implementation via workflow command
 - 2026-01-20T20:16:26Z – claude-opus-4-5 – shell_pid=136424 – lane=for_review – Ready for review: Sorting functionality complete. CaseListHeader has hover states, keyboard nav, and SortIndicator (↕ inactive, ↑/↓ active). CaseList has toolbar with case count and conditional Reset Sort button. Screen reader aria-live region for sort announcements.
+- 2026-01-20T20:17:01Z – claude-opus-4-5 – shell_pid=137679 – lane=doing – Started review via workflow command
