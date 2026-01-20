@@ -8,10 +8,10 @@ subtasks:
   - "T012"
 title: "User Story 1 - Case List Display"
 phase: "Phase 1 - Core Features"
-lane: "for_review"
+lane: "doing"
 assignee: ""
 agent: "claude-opus-4-5"
-shell_pid: "124512"
+shell_pid: "130801"
 review_status: ""
 reviewed_by: ""
 dependencies: ["WP01"]
@@ -546,3 +546,4 @@ This creates a worktree based on WP01's completed work.
 - 2026-01-20T19:28:42Z – system – lane=planned – Prompt generated via /spec-kitty.tasks
 - 2026-01-20T19:46:25Z – claude-opus-4-5 – shell_pid=124512 – lane=doing – Started implementation via workflow command
 - 2026-01-20T19:51:33Z – claude-opus-4-5 – shell_pid=124512 – lane=for_review – Ready for review: All 5 subtasks complete. Case list table with EmptyState, CaseListHeader (6 columns with sort indicators), CaseListRow (risk badges, missing data styling), and CaseListPage. TypeScript compiles. ARIA attributes for accessibility.
+- 2026-01-20T20:00:32Z – claude-opus-4-5 – shell_pid=130801 – lane=doing – Started review via workflow command
