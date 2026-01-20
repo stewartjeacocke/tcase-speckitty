@@ -91,7 +91,7 @@
 ### Included Subtasks
 - [x] T013 [P] Create CaseDetail component in `src/components/CaseDetail/CaseDetail.tsx`
 - [x] T014 Create CaseDetailPage in `src/pages/CaseDetailPage.tsx`
-- [ ] T015 Configure React Router in `src/App.tsx` with routes
+- [x] T015 Configure React Router in `src/App.tsx` with routes
 
 ### Implementation Notes
 1. T013 is a placeholder component showing case details
