@@ -101,7 +101,7 @@ description: "Work package task list for Case Claiming and Status Filter feature
 **Dependencies**: WP01 (requires service handlers), WP02 (requires UI structure)
 
 ### Included Subtasks
-- [ ] T012 Add claim button to `src/components/CaseList/CaseListRow.tsx`
+- [x] T012 Add claim button to `src/components/CaseList/CaseListRow.tsx`
 - [ ] T013 Wire claim handler from CaseListRow through CaseList to page
 - [ ] T014 Add release button to `src/components/CaseDetail/CaseDetail.tsx`
 - [ ] T015 Update `src/pages/CaseDetailPage.tsx` to wire release handler
