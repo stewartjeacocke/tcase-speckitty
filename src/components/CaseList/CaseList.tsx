@@ -10,7 +10,7 @@ import { EmptyState } from './EmptyState';
 import { useCases } from '../../hooks/useCases';
 import { useSorting, DEFAULT_SORT } from '../../hooks/useSorting';
 import { toCaseListItem } from '../../utils/caseTransform';
-import { CaseListItem, SortableColumn } from '../../types/caseDisplay';
+import { CaseListItem, SortableColumn, StatusFilterValue } from '../../types/caseDisplay';
 
 // Type assertion for useSorting compatibility
 type SortableCaseListItem = CaseListItem & Record<string, unknown>;
@@ -18,6 +18,8 @@ type SortableCaseListItem = CaseListItem & Record<string, unknown>;
 interface CaseListProps {
   /** Callback when a case is selected */
   onCaseSelect?: (caseId: string) => void;
+  /** Filter cases by claim status */
+  filter: StatusFilterValue;
 }
 
 /**
@@ -60,15 +62,21 @@ function getColumnLabel(column: SortableColumn): string {
  * - Empty: Shows empty state message
  * - Data: Renders sorted case table with toolbar
  */
-export function CaseList({ onCaseSelect }: CaseListProps) {
+export function CaseList({ onCaseSelect, filter }: CaseListProps) {
   const { cases, loading, error } = useCases();
   const [resetHovered, setResetHovered] = useState(false);
 
   // Transform raw cases to display format
   const displayItems = cases.map(toCaseListItem) as SortableCaseListItem[];
 
+  // Apply status filter (FR-004, FR-005)
+  const filteredItems = displayItems.filter((item) => {
+    if (filter === 'all') return true;
+    return item.claimStatus === filter;
+  });
+
   // Apply sorting (default: arrival time asc, risk score desc)
-  const { sortedData, sortConfig, setSortColumn, resetSort } = useSorting(displayItems);
+  const { sortedData, sortConfig, setSortColumn, resetSort } = useSorting(filteredItems);
 
   // Cast back to CaseListItem for component usage
   const sortedCases = sortedData as CaseListItem[];
@@ -98,6 +106,7 @@ export function CaseList({ onCaseSelect }: CaseListProps) {
       <div style={toolbarStyle}>
         <span style={{ color: '#666', fontSize: '14px' }}>
           {sortedCases.length} active case{sortedCases.length !== 1 ? 's' : ''}
+          {filter !== 'all' && ` (${filter})`}
         </span>
         {!isDefaultSort && (
           <button
