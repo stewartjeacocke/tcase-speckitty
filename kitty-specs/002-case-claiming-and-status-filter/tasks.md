@@ -7,7 +7,7 @@ description: "Work package task list for Case Claiming and Status Filter feature
 **Inputs**: Design documents from `/kitty-specs/002-case-claiming-and-status-filter/`
 **Prerequisites**: plan.md (required), spec.md (user stories), research.md, data-model.md
 
-**Tests**: Not explicitly requested by stakeholders. Focus on implementation quality.
+**Tests**: Comprehensive test suite (WP04) to achieve 80% coverage per constitution. Jest + React Testing Library for unit, component, and integration tests.
 
 **Organization**: Fine-grained subtasks (`Txxx`) roll up into work packages (`WPxx`). Each work package is independently deliverable and testable.
 
@@ -126,11 +126,49 @@ description: "Work package task list for Case Claiming and Status Filter feature
 
 ---
 
+## Work Package WP04: Testing & Quality Assurance (Priority: P2)
+
+**Goal**: Achieve 80% test coverage per constitution requirements with unit, integration, and component tests.
+**Independent Test**: Test suite passes with 80%+ coverage; CI pipeline green.
+**Prompt**: `/tasks/WP04-testing-quality-assurance.md`
+**Estimated Size**: ~420 lines
+**Dependencies**: WP01, WP02, WP03 (requires complete implementation)
+
+### Included Subtasks
+- [ ] T016 Unit tests for service layer (caseService claim/release operations)
+- [ ] T017 Unit tests for hooks (useCases claim/release handlers)
+- [ ] T018 Component tests for StatusFilter (filter selection and state)
+- [ ] T019 Component tests for claim/release buttons (visibility and interaction)
+- [ ] T020 Integration tests for claim flow (list → claim → filter update)
+- [ ] T021 Integration tests for release flow (detail → release → navigation)
+- [ ] T022 Coverage report generation and validation
+
+### Implementation Notes
+- Use Jest + React Testing Library (per constitution)
+- Test files colocated: `src/services/caseService.test.ts`, `src/components/CaseList/StatusFilter.test.tsx`, etc.
+- Mock data scenarios: unclaimed cases, claimed by current user, claimed by others
+- Integration tests simulate full user workflows
+- Target: 80% line coverage minimum
+
+### Parallel Opportunities
+- T016-T019 (unit/component tests) can run in parallel
+- T020-T021 (integration tests) can run in parallel after unit tests pass
+
+### Dependencies
+- Depends on WP01, WP02, WP03 (all implementation complete)
+
+### Risks & Mitigations
+- In-memory state testing requires careful setup/teardown → Use Jest beforeEach/afterEach
+- Mock data complexity → Extract test fixtures to `src/services/__mocks__/`
+- Coverage target may require additional edge case tests → Run coverage report early and iterate
+
+---
+
 ## Dependency & Execution Summary
 
-- **Sequence**: WP01 → WP02 & WP03 (WP02 and WP03 can run in parallel once WP01 completes)
-- **Parallelization**: After WP01, WP02 and WP03 are independent and can be implemented concurrently by different agents
-- **MVP Scope**: All three work packages constitute the complete feature (WP01-03)
+- **Sequence**: WP01 → (WP02 & WP03 in parallel) → WP04
+- **Parallelization**: After WP01, WP02 and WP03 are independent and can be implemented concurrently by different agents. WP04 tests can proceed once all implementation is complete.
+- **MVP Scope**: WP01-03 for functional MVP; WP04 required for production readiness (constitution compliance)
 
 ---
 
@@ -153,7 +191,14 @@ description: "Work package task list for Case Claiming and Status Filter feature
 | T013       | Wire claim handler through components | WP03 | P1 | No |
 | T014       | Add release button to CaseDetail | WP03 | P1 | Yes |
 | T015       | Wire release handler in CaseDetailPage | WP03 | P1 | No |
+| T016       | Unit tests for caseService | WP04 | P2 | Yes |
+| T017       | Unit tests for useCases hook | WP04 | P2 | Yes |
+| T018       | Component tests for StatusFilter | WP04 | P2 | Yes |
+| T019       | Component tests for buttons | WP04 | P2 | Yes |
+| T020       | Integration tests for claim flow | WP04 | P2 | Yes |
+| T021       | Integration tests for release flow | WP04 | P2 | Yes |
+| T022       | Coverage report validation | WP04 | P2 | No |
 
 ---
 
-> All work packages are well-sized (4-6 subtasks each, 250-350 estimated lines per prompt). Total: 15 subtasks across 3 work packages.
+> All work packages are well-sized (4-7 subtasks each, 250-420 estimated lines per prompt). Total: 22 subtasks across 4 work packages.
