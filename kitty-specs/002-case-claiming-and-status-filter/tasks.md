@@ -104,7 +104,7 @@ description: "Work package task list for Case Claiming and Status Filter feature
 - [x] T012 Add claim button to `src/components/CaseList/CaseListRow.tsx`
 - [x] T013 Wire claim handler from CaseListRow through CaseList to page
 - [x] T014 Add release button to `src/components/CaseDetail/CaseDetail.tsx`
-- [ ] T015 Update `src/pages/CaseDetailPage.tsx` to wire release handler
+- [x] T015 Update `src/pages/CaseDetailPage.tsx` to wire release handler
 
 ### Implementation Notes
 - Claim button visible only for unclaimed cases (FR-008)
