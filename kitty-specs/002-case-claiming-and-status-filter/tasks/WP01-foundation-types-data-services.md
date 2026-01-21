@@ -10,7 +10,7 @@ subtasks:
 title: "Foundation - Types, Data Model, and Services"
 phase: "Phase 1 - Foundation"
 lane: "done"
-assignee: ""
+assignee: "claude-sonnet-4-5"
 agent: "claude-sonnet-4-5"
 shell_pid: "294013"
 review_status: "approved"

@@ -8,7 +8,7 @@ subtasks:
 title: "User Stories 1 & 4 - Claim and Release Actions"
 phase: "Phase 2 - UI Implementation"
 lane: "done"
-assignee: ""
+assignee: "claude-sonnet-4-5"
 agent: "claude-sonnet-4-5"
 shell_pid: "311159"
 review_status: "approved"

@@ -9,7 +9,7 @@ subtasks:
 title: "User Stories 2 & 3 - Status Filter and Display"
 phase: "Phase 2 - UI Implementation"
 lane: "done"
-assignee: ""
+assignee: "claude-sonnet-4-5"
 agent: "claude-sonnet-4-5"
 shell_pid: "300331"
 review_status: "approved"

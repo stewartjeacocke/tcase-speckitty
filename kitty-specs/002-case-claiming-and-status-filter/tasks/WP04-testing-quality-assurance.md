@@ -11,7 +11,7 @@ subtasks:
 title: "Testing & Quality Assurance"
 phase: "Phase 3 - Quality Assurance"
 lane: "done"
-assignee: ""
+assignee: "claude-sonnet-4-5"
 agent: "claude-sonnet-4-5"
 shell_pid: "389955"
 review_status: "approved"
