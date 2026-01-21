@@ -34,7 +34,7 @@ description: "Work package task list for Case Claiming and Status Filter feature
 - [x] T002 [P] Extend `src/types/caseDisplay.ts` with StatusFilterValue and claim display fields
 - [x] T003 Update `src/services/mockData.ts` with claim status data and currentOfficer
 - [x] T004 Extend `src/utils/caseTransform.ts` to handle claim fields transformation
-- [ ] T005 Extend `src/services/caseService.ts` with claim/release operations
+- [x] T005 Extend `src/services/caseService.ts` with claim/release operations
 - [ ] T006 Extend `src/hooks/useCases.ts` with claim/release handlers
 
 ### Implementation Notes
