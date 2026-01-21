@@ -5,13 +5,21 @@
 
 import React from 'react';
 import { TargetingCase } from '../../types/case';
+import { currentOfficer } from '../../services/mockData';
 
 interface CaseDetailProps {
   targetingCase: TargetingCase;
+  /** Handler for releasing a claimed case */
+  onRelease?: (id: string) => void;
 }
 
-export function CaseDetail({ targetingCase }: CaseDetailProps) {
-  const { individual, travel, riskScore, createdAt, updatedAt, id } = targetingCase;
+export function CaseDetail({ targetingCase, onRelease }: CaseDetailProps) {
+  const { individual, travel, riskScore, createdAt, updatedAt, id, claimStatus, claim } = targetingCase;
+
+  // Check if current user can release this case (FR-006, FR-007)
+  const canRelease =
+    claimStatus === 'claimed' &&
+    claim?.officer.id === currentOfficer.id;
 
   return (
     <article aria-labelledby="case-title">
@@ -21,6 +29,30 @@ export function CaseDetail({ targetingCase }: CaseDetailProps) {
         </h2>
         <RiskBadge score={riskScore} />
       </header>
+
+      {/* Show claim status */}
+      <div style={statusContainerStyle}>
+        <span style={statusLabelStyle}>Status:</span>
+        <span style={getStatusBadgeStyle(claimStatus)}>
+          {claimStatus}
+        </span>
+        {claim && (
+          <span style={officerTextStyle}>
+            by {claim.officer.name}
+          </span>
+        )}
+      </div>
+
+      {/* Release button - only for cases claimed by current user */}
+      {canRelease && onRelease && (
+        <button
+          onClick={() => onRelease(id)}
+          style={releaseButtonStyle}
+          aria-label="Release this case"
+        >
+          Release Case
+        </button>
+      )}
 
       <div style={gridStyle}>
         <Section title="Individual Information">
@@ -149,3 +181,61 @@ const sectionStyle: React.CSSProperties = {
   backgroundColor: '#f9f9f9',
   borderRadius: '8px',
 };
+
+const statusContainerStyle: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '8px',
+  marginBottom: '16px',
+};
+
+const statusLabelStyle: React.CSSProperties = {
+  fontSize: '14px',
+  fontWeight: 500,
+  color: '#666',
+};
+
+const officerTextStyle: React.CSSProperties = {
+  fontSize: '14px',
+  color: '#666',
+  fontStyle: 'italic',
+};
+
+const releaseButtonStyle: React.CSSProperties = {
+  marginBottom: '24px',
+  padding: '8px 16px',
+  fontSize: '14px',
+  fontWeight: 500,
+  color: '#fff',
+  backgroundColor: '#d32f2f',
+  border: 'none',
+  borderRadius: '4px',
+  cursor: 'pointer',
+  transition: 'background-color 0.2s',
+};
+
+/**
+ * Get visual styling for status badge based on claim status.
+ * Color-coded for quick scanning: gray=unclaimed, blue=claimed, green=resolved.
+ */
+function getStatusBadgeStyle(claimStatus: string): React.CSSProperties {
+  const baseStyle: React.CSSProperties = {
+    display: 'inline-block',
+    padding: '4px 8px',
+    borderRadius: '4px',
+    fontSize: '12px',
+    fontWeight: 500,
+    textTransform: 'capitalize',
+  };
+
+  switch (claimStatus) {
+    case 'unclaimed':
+      return { ...baseStyle, backgroundColor: '#e0e0e0', color: '#666' };
+    case 'claimed':
+      return { ...baseStyle, backgroundColor: '#e3f2fd', color: '#1976d2' };
+    case 'resolved':
+      return { ...baseStyle, backgroundColor: '#e8f5e9', color: '#388e3c' };
+    default:
+      return { ...baseStyle, backgroundColor: '#f5f5f5', color: '#999' };
+  }
+}
