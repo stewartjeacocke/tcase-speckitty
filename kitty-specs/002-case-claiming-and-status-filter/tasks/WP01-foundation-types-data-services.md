@@ -9,10 +9,10 @@ subtasks:
   - "T006"
 title: "Foundation - Types, Data Model, and Services"
 phase: "Phase 1 - Foundation"
-lane: "planned"
+lane: "doing"
 assignee: ""
-agent: ""
-shell_pid: ""
+agent: "claude-sonnet-4-5"
+shell_pid: "294013"
 review_status: ""
 reviewed_by: ""
 dependencies: []
@@ -716,3 +716,4 @@ spec-kitty implement WP01
 ```
 
 This will create a worktree at `.worktrees/002-case-claiming-and-status-filter-WP01/` branched from `master`.
+- 2026-01-21T14:41:26Z – claude-sonnet-4-5 – shell_pid=294013 – lane=doing – Started implementation via workflow command
