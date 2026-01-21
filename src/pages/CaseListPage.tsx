@@ -3,9 +3,11 @@
  * Wraps CaseList with page layout and handles navigation to case details.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CaseList } from '../components/CaseList';
+import { StatusFilter } from '../components/CaseList/StatusFilter';
+import { StatusFilterValue } from '../types/caseDisplay';
 
 /**
  * Case list page with header and navigation handling.
@@ -14,8 +16,15 @@ import { CaseList } from '../components/CaseList';
 export function CaseListPage() {
   const navigate = useNavigate();
 
+  // FR-005: Default filter to "Unclaimed"
+  const [filterValue, setFilterValue] = useState<StatusFilterValue>('unclaimed');
+
   const handleCaseSelect = (caseId: string) => {
     navigate(`/cases/${caseId}`);
+  };
+
+  const handleFilterChange = (value: StatusFilterValue) => {
+    setFilterValue(value);
   };
 
   return (
@@ -30,7 +39,8 @@ export function CaseListPage() {
       </header>
 
       <main>
-        <CaseList onCaseSelect={handleCaseSelect} />
+        <StatusFilter value={filterValue} onChange={handleFilterChange} />
+        <CaseList onCaseSelect={handleCaseSelect} filter={filterValue} />
       </main>
     </div>
   );

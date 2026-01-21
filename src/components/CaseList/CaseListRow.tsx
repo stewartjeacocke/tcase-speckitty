@@ -50,6 +50,32 @@ function RiskBadge({ score }: { score: number }) {
 }
 
 /**
+ * Get visual styling for status badge based on claim status.
+ * Color-coded for quick scanning: gray=unclaimed, blue=claimed, green=resolved.
+ */
+function getStatusBadgeStyle(claimStatus: string): React.CSSProperties {
+  const baseStyle: React.CSSProperties = {
+    display: 'inline-block',
+    padding: '4px 8px',
+    borderRadius: '4px',
+    fontSize: '12px',
+    fontWeight: 500,
+    textTransform: 'capitalize',
+  };
+
+  switch (claimStatus) {
+    case 'unclaimed':
+      return { ...baseStyle, backgroundColor: '#e0e0e0', color: '#666' };
+    case 'claimed':
+      return { ...baseStyle, backgroundColor: '#e3f2fd', color: '#1976d2' };
+    case 'resolved':
+      return { ...baseStyle, backgroundColor: '#e8f5e9', color: '#388e3c' };
+    default:
+      return { ...baseStyle, backgroundColor: '#f5f5f5', color: '#999' };
+  }
+}
+
+/**
  * Renders a single case row with all required data fields.
  * Supports keyboard navigation and shows missing data with distinct styling.
  */
@@ -87,6 +113,16 @@ export function CaseListRow({ caseItem, onClick }: CaseListRowProps) {
         <RiskBadge score={caseItem.riskScore} />
       </td>
       <td style={cellStyle}>{caseItem.arrivalDateTime}</td>
+      <td style={cellStyle}>
+        <span style={getStatusBadgeStyle(caseItem.claimStatus)}>
+          {caseItem.claimStatus}
+        </span>
+      </td>
+      <td style={cellStyle}>
+        <span style={caseItem.claimedByName === '' ? missingStyle : undefined}>
+          {caseItem.claimedByName || '—'}
+        </span>
+      </td>
       <td style={cellStyle}>
         <span style={caseItem.departurePort === '—' ? missingStyle : undefined}>
           {caseItem.departurePort}
