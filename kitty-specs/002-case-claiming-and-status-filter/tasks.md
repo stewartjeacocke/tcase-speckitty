@@ -135,13 +135,13 @@ description: "Work package task list for Case Claiming and Status Filter feature
 **Dependencies**: WP01, WP02, WP03 (requires complete implementation)
 
 ### Included Subtasks
-- [ ] T016 Unit tests for service layer (caseService claim/release operations)
-- [ ] T017 Unit tests for hooks (useCases claim/release handlers)
-- [ ] T018 Component tests for StatusFilter (filter selection and state)
-- [ ] T019 Component tests for claim/release buttons (visibility and interaction)
-- [ ] T020 Integration tests for claim flow (list → claim → filter update)
-- [ ] T021 Integration tests for release flow (detail → release → navigation)
-- [ ] T022 Coverage report generation and validation
+- [x] T016 Unit tests for service layer (caseService claim/release operations)
+- [x] T017 Unit tests for hooks (useCases claim/release handlers)
+- [x] T018 Component tests for StatusFilter (filter selection and state)
+- [x] T019 Component tests for claim/release buttons (visibility and interaction)
+- [x] T020 Integration tests for claim flow (list → claim → filter update)
+- [x] T021 Integration tests for release flow (detail → release → navigation)
+- [x] T022 Coverage report generation and validation
 
 ### Implementation Notes
 - Use Jest + React Testing Library (per constitution)
