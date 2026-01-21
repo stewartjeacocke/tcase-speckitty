@@ -8,10 +8,10 @@ subtasks:
   - "T011"
 title: "User Stories 2 & 3 - Status Filter and Display"
 phase: "Phase 2 - UI Implementation"
-lane: "planned"
+lane: "doing"
 assignee: ""
-agent: ""
-shell_pid: ""
+agent: "claude-sonnet-4-5"
+shell_pid: "298124"
 review_status: ""
 reviewed_by: ""
 dependencies: ["WP01"]
@@ -625,3 +625,4 @@ spec-kitty implement WP02 --base WP01
 ```
 
 This will create a worktree at `.worktrees/002-case-claiming-and-status-filter-WP02/` branched from the WP01 branch.
+- 2026-01-21T14:53:17Z – claude-sonnet-4-5 – shell_pid=298124 – lane=doing – Started implementation via workflow command
