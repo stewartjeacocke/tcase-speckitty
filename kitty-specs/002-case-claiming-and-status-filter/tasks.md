@@ -69,7 +69,7 @@ description: "Work package task list for Case Claiming and Status Filter feature
 - [x] T007 Create `src/components/CaseList/StatusFilter.tsx` component
 - [x] T008 Add filter state management to `src/pages/CaseListPage.tsx`
 - [x] T009 Update `src/components/CaseList/CaseList.tsx` to accept filter prop and apply filtering
-- [ ] T010 Update `src/components/CaseList/CaseListHeader.tsx` to add Status and Claimed By columns
+- [x] T010 Update `src/components/CaseList/CaseListHeader.tsx` to add Status and Claimed By columns
 - [ ] T011 Update `src/components/CaseList/CaseListRow.tsx` to display status badge and claiming officer
 
 ### Implementation Notes
