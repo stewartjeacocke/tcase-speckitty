@@ -1,0 +1,8 @@
+{
+  "feature_number": "002",
+  "slug": "002-case-claiming-and-status-filter",
+  "friendly_name": "Case Claiming and Status Filter",
+  "mission": "software-dev",
+  "source_description": "Enable a targeting officer to claim an active targeting case to work on. Enable targeting officers to filter the active targeting cases to those that are unclaimed. The default status for the filter is to only show unclaimed cases. Show the status of each active targeting case. Case status can be unclaimed, claimed or resolved.",
+  "created_at": "2026-01-21T20:30:00Z"
+}
