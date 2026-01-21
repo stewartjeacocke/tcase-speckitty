@@ -5,6 +5,8 @@
  * Reference: kitty-specs/001-active-targeting-case-list/data-model.md
  */
 
+import { ClaimStatus } from './case';
+
 /**
  * Flattened case data for table display.
  * Derived from TargetingCase for easier rendering.
@@ -24,6 +26,12 @@ export interface CaseListItem {
   departurePort: string;
   /** Arrival port name, "—" if missing */
   arrivalPort: string;
+  /** Workflow claim status for display */
+  claimStatus: ClaimStatus;
+  /** Name of claiming officer, empty string if unclaimed */
+  claimedByName: string;
+  /** Whether current user can claim this case (true only for unclaimed cases) */
+  canClaim: boolean;
 }
 
 /**
@@ -52,3 +60,9 @@ export interface SortConfig {
     direction: 'asc' | 'desc';
   };
 }
+
+/**
+ * Filter options for the case list status filter.
+ * Maps to FR-004 requirement for filter with four options.
+ */
+export type StatusFilterValue = 'unclaimed' | 'claimed' | 'resolved' | 'all';
