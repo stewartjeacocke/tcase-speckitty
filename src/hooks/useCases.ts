@@ -19,6 +19,12 @@ export interface UseCasesResult {
   error: Error | null;
   /** Function to trigger a refetch of case data */
   refetch: () => void;
+  /** Function to claim a case */
+  handleClaimCase: (caseId: string) => Promise<void>;
+  /** Function to release a claimed case */
+  handleReleaseCase: (caseId: string) => Promise<void>;
+  /** Whether a claim/release operation is in progress */
+  isClaimOperationInProgress: boolean;
 }
 
 /**
@@ -47,6 +53,7 @@ export function useCases(): UseCasesResult {
   const [cases, setCases] = useState<TargetingCase[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
+  const [isClaimOperationInProgress, setIsClaimOperationInProgress] = useState(false);
 
   const fetchCases = useCallback(async () => {
     setLoading(true);
@@ -61,9 +68,51 @@ export function useCases(): UseCasesResult {
     }
   }, []);
 
+  const handleClaimCase = useCallback(async (caseId: string) => {
+    setIsClaimOperationInProgress(true);
+    setError(null);
+    try {
+      const updatedCase = await caseService.claimCase(caseId);
+      // Update local state optimistically
+      setCases((prevCases) =>
+        prevCases.map((c) => (c.id === caseId ? updatedCase : c))
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e : new Error('Failed to claim case'));
+      throw e; // Re-throw so UI can handle it if needed
+    } finally {
+      setIsClaimOperationInProgress(false);
+    }
+  }, []);
+
+  const handleReleaseCase = useCallback(async (caseId: string) => {
+    setIsClaimOperationInProgress(true);
+    setError(null);
+    try {
+      const updatedCase = await caseService.releaseCase(caseId);
+      // Update local state optimistically
+      setCases((prevCases) =>
+        prevCases.map((c) => (c.id === caseId ? updatedCase : c))
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e : new Error('Failed to release case'));
+      throw e; // Re-throw so UI can handle it if needed
+    } finally {
+      setIsClaimOperationInProgress(false);
+    }
+  }, []);
+
   useEffect(() => {
     fetchCases();
   }, [fetchCases]);
 
-  return { cases, loading, error, refetch: fetchCases };
+  return {
+    cases,
+    loading,
+    error,
+    refetch: fetchCases,
+    handleClaimCase,
+    handleReleaseCase,
+    isClaimOperationInProgress,
+  };
 }

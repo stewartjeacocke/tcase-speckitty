@@ -38,5 +38,8 @@ export function toCaseListItem(targetingCase: TargetingCase): CaseListItem {
     arrivalDateTime: formatDateTime(targetingCase.travel.arrivalDateTime),
     departurePort: targetingCase.travel.departurePort?.name ?? '—',
     arrivalPort: targetingCase.travel.arrivalPort?.name ?? '—',
+    claimStatus: targetingCase.claimStatus,
+    claimedByName: targetingCase.claim?.officer.name ?? '',
+    canClaim: targetingCase.claimStatus === 'unclaimed',
   };
 }

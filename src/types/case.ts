@@ -11,6 +11,17 @@
 export type CaseStatus = 'active' | 'closed';
 
 /**
+ * Workflow status for case claiming.
+ * Separate from CaseStatus which tracks case lifecycle (active/closed).
+ *
+ * State transitions:
+ * - unclaimed → claimed (officer claims case)
+ * - claimed → unclaimed (officer releases case)
+ * - claimed → resolved (officer resolves case)
+ */
+export type ClaimStatus = 'unclaimed' | 'claimed' | 'resolved';
+
+/**
  * Port information for departure/arrival locations
  */
 export interface Port {
@@ -43,6 +54,27 @@ export interface TravelInfo {
 }
 
 /**
+ * Targeting officer who can claim and work on cases.
+ */
+export interface Officer {
+  /** Unique identifier for the officer */
+  id: string;
+  /** Display name shown in UI when officer claims a case */
+  name: string;
+}
+
+/**
+ * Claim information for a targeting case.
+ * Only present when case is claimed or resolved.
+ */
+export interface CaseClaim {
+  /** Officer who claimed the case */
+  officer: Officer;
+  /** Timestamp when case was claimed (ISO 8601) */
+  claimedAt: string;
+}
+
+/**
  * A targeting case for an individual arriving at the border
  *
  * Maps to spec Key Entities: Targeting Case
@@ -62,4 +94,8 @@ export interface TargetingCase {
   createdAt: string;
   /** Last update timestamp (ISO 8601) */
   updatedAt: string;
+  /** Workflow claim status */
+  claimStatus: ClaimStatus;
+  /** Claim details (present when claimed or resolved, undefined when unclaimed) */
+  claim?: CaseClaim;
 }

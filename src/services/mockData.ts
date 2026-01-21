@@ -13,7 +13,24 @@
  * - Arrival times spread over next 48 hours
  */
 
-import { TargetingCase } from '../types/case';
+import { TargetingCase, Officer } from '../types/case';
+
+/**
+ * Mock current user for the prototype.
+ * In a real application, this would come from authentication context.
+ */
+export const currentOfficer: Officer = {
+  id: 'officer-001',
+  name: 'Officer Smith',
+};
+
+/**
+ * Mock additional officers for demonstrating claimed cases
+ */
+const otherOfficers: Officer[] = [
+  { id: 'officer-002', name: 'Officer Jones' },
+  { id: 'officer-003', name: 'Officer Martinez' },
+];
 
 // Base timestamp for generating relative times
 const now = new Date();
@@ -24,10 +41,11 @@ function hoursFromNow(hours: number): string {
 }
 
 export const mockCases: TargetingCase[] = [
-  // Case 1: Complete data, high risk
+  // Case 1: Complete data, high risk, unclaimed
   {
     id: 'case-001',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'John Smith', nationality: 'USA' },
     travel: {
       arrivalDateTime: hoursFromNow(2),
@@ -38,10 +56,15 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-24),
     updatedAt: hoursFromNow(-1),
   },
-  // Case 2: Complete data, medium risk
+  // Case 2: Complete data, medium risk, claimed by current user
   {
     id: 'case-002',
     status: 'active',
+    claimStatus: 'claimed',
+    claim: {
+      officer: currentOfficer,
+      claimedAt: hoursFromNow(-2),
+    },
     individual: { name: 'Maria Garcia', nationality: 'Mexico' },
     travel: {
       arrivalDateTime: hoursFromNow(4),
@@ -52,10 +75,15 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-48),
     updatedAt: hoursFromNow(-12),
   },
-  // Case 3: Missing nationality
+  // Case 3: Missing nationality, claimed by another officer
   {
     id: 'case-003',
     status: 'active',
+    claimStatus: 'claimed',
+    claim: {
+      officer: otherOfficers[0],
+      claimedAt: hoursFromNow(-4),
+    },
     individual: { name: 'Ahmed Hassan' },
     travel: {
       arrivalDateTime: hoursFromNow(6),
@@ -66,10 +94,15 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-36),
     updatedAt: hoursFromNow(-6),
   },
-  // Case 4: Missing departure port
+  // Case 4: Missing departure port, resolved
   {
     id: 'case-004',
     status: 'active',
+    claimStatus: 'resolved',
+    claim: {
+      officer: currentOfficer,
+      claimedAt: hoursFromNow(-8),
+    },
     individual: { name: 'Yuki Tanaka', nationality: 'Japan' },
     travel: {
       arrivalDateTime: hoursFromNow(8),
@@ -79,10 +112,15 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-20),
     updatedAt: hoursFromNow(-4),
   },
-  // Case 5: Missing arrival port
+  // Case 5: Missing arrival port, claimed by another officer
   {
     id: 'case-005',
     status: 'active',
+    claimStatus: 'claimed',
+    claim: {
+      officer: otherOfficers[1],
+      claimedAt: hoursFromNow(-3),
+    },
     individual: { name: 'Hans Mueller', nationality: 'Germany' },
     travel: {
       arrivalDateTime: hoursFromNow(10),
@@ -92,10 +130,15 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-15),
     updatedAt: hoursFromNow(-2),
   },
-  // Case 6: Missing nationality and departure port (multiple missing)
+  // Case 6: Missing nationality and departure port (multiple missing), resolved
   {
     id: 'case-006',
     status: 'active',
+    claimStatus: 'resolved',
+    claim: {
+      officer: otherOfficers[0],
+      claimedAt: hoursFromNow(-10),
+    },
     individual: { name: 'Unknown Individual A' },
     travel: {
       arrivalDateTime: hoursFromNow(12),
@@ -105,10 +148,15 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-10),
     updatedAt: hoursFromNow(-1),
   },
-  // Case 7: Identical arrival time as Case 8 (for secondary sort test), different risk
+  // Case 7: Identical arrival time as Case 8 (for secondary sort test), different risk, claimed by current user
   {
     id: 'case-007',
     status: 'active',
+    claimStatus: 'claimed',
+    claim: {
+      officer: currentOfficer,
+      claimedAt: hoursFromNow(-1),
+    },
     individual: { name: 'Li Wei', nationality: 'China' },
     travel: {
       arrivalDateTime: hoursFromNow(14),
@@ -119,10 +167,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-8),
     updatedAt: hoursFromNow(-3),
   },
-  // Case 8: Identical arrival time as Case 7 (for secondary sort test), higher risk
+  // Case 8: Identical arrival time as Case 7 (for secondary sort test), higher risk, unclaimed
   {
     id: 'case-008',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'Raj Patel', nationality: 'India' },
     travel: {
       arrivalDateTime: hoursFromNow(14), // Same as case-007
@@ -133,10 +182,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-7),
     updatedAt: hoursFromNow(-2),
   },
-  // Case 9: Low risk, complete data
+  // Case 9: Low risk, complete data, unclaimed
   {
     id: 'case-009',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'Emma Wilson', nationality: 'UK' },
     travel: {
       arrivalDateTime: hoursFromNow(16),
@@ -147,10 +197,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-6),
     updatedAt: hoursFromNow(-1),
   },
-  // Case 10: Missing nationality
+  // Case 10: Missing nationality, unclaimed
   {
     id: 'case-010',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'Carlos Rodriguez' },
     travel: {
       arrivalDateTime: hoursFromNow(18),
@@ -161,10 +212,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-5),
     updatedAt: hoursFromNow(-1),
   },
-  // Case 11: Missing departure port
+  // Case 11: Missing departure port, unclaimed
   {
     id: 'case-011',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'Sophie Dubois', nationality: 'France' },
     travel: {
       arrivalDateTime: hoursFromNow(20),
@@ -174,10 +226,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-4),
     updatedAt: hoursFromNow(-1),
   },
-  // Case 12: Missing arrival port
+  // Case 12: Missing arrival port, unclaimed
   {
     id: 'case-012',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'Kim Soo-Jin', nationality: 'South Korea' },
     travel: {
       arrivalDateTime: hoursFromNow(22),
@@ -187,10 +240,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-3),
     updatedAt: hoursFromNow(-0.5),
   },
-  // Case 13: Missing nationality and arrival port (multiple missing)
+  // Case 13: Missing nationality and arrival port (multiple missing), unclaimed
   {
     id: 'case-013',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'Unknown Individual B' },
     travel: {
       arrivalDateTime: hoursFromNow(24),
@@ -200,10 +254,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-2),
     updatedAt: hoursFromNow(-0.5),
   },
-  // Case 14: High risk, complete data
+  // Case 14: High risk, complete data, unclaimed
   {
     id: 'case-014',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'Ivan Petrov', nationality: 'Russia' },
     travel: {
       arrivalDateTime: hoursFromNow(26),
@@ -214,10 +269,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-1),
     updatedAt: hoursFromNow(-0.25),
   },
-  // Case 15: Low risk, missing departure port
+  // Case 15: Low risk, missing departure port, unclaimed
   {
     id: 'case-015',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'Ana Oliveira', nationality: 'Brazil' },
     travel: {
       arrivalDateTime: hoursFromNow(28),
@@ -227,10 +283,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-0.5),
     updatedAt: hoursFromNow(-0.1),
   },
-  // Case 16: Missing nationality
+  // Case 16: Missing nationality, unclaimed
   {
     id: 'case-016',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'Mohammed Al-Rashid' },
     travel: {
       arrivalDateTime: hoursFromNow(32),
@@ -241,10 +298,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-0.25),
     updatedAt: hoursFromNow(-0.1),
   },
-  // Case 17: Complete data, medium risk
+  // Case 17: Complete data, medium risk, unclaimed
   {
     id: 'case-017',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'Lisa Chen', nationality: 'Taiwan' },
     travel: {
       arrivalDateTime: hoursFromNow(36),
@@ -255,10 +313,11 @@ export const mockCases: TargetingCase[] = [
     createdAt: hoursFromNow(-0.1),
     updatedAt: hoursFromNow(-0.05),
   },
-  // Case 18: Complete data, soonest arrival
+  // Case 18: Complete data, soonest arrival, unclaimed
   {
     id: 'case-018',
     status: 'active',
+    claimStatus: 'unclaimed',
     individual: { name: 'James O\'Brien', nationality: 'Ireland' },
     travel: {
       arrivalDateTime: hoursFromNow(0.5), // Arriving soon!
