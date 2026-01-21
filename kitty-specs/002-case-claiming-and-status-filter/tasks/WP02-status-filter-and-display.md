@@ -8,7 +8,7 @@ subtasks:
   - "T011"
 title: "User Stories 2 & 3 - Status Filter and Display"
 phase: "Phase 2 - UI Implementation"
-lane: "doing"
+lane: "for_review"
 assignee: ""
 agent: "claude-sonnet-4-5"
 shell_pid: "298124"
@@ -626,3 +626,4 @@ spec-kitty implement WP02 --base WP01
 
 This will create a worktree at `.worktrees/002-case-claiming-and-status-filter-WP02/` branched from the WP01 branch.
 - 2026-01-21T14:53:17Z – claude-sonnet-4-5 – shell_pid=298124 – lane=doing – Started implementation via workflow command
+- 2026-01-21T14:57:38Z – claude-sonnet-4-5 – shell_pid=298124 – lane=for_review – Ready for review: Status filter and display implementation complete. All T007-T011 subtasks implemented with TypeScript compilation successful. StatusFilter component with 4 options, filter state management in page, filtering logic in CaseList, Status/Claimed By columns added to header and rows with color-coded badges.
