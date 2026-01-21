@@ -7,10 +7,10 @@ subtasks:
   - "T015"
 title: "User Stories 1 & 4 - Claim and Release Actions"
 phase: "Phase 2 - UI Implementation"
-lane: "for_review"
+lane: "doing"
 assignee: ""
 agent: "claude-sonnet-4-5"
-shell_pid: "303170"
+shell_pid: "311159"
 review_status: ""
 reviewed_by: ""
 dependencies: ["WP01", "WP02"]
@@ -687,3 +687,4 @@ spec-kitty implement WP03 --base WP02
 This will create a worktree at `.worktrees/002-case-claiming-and-status-filter-WP03/` branched from the WP02 branch (which already includes WP01 changes).
 - 2026-01-21T15:06:08Z – claude-sonnet-4-5 – shell_pid=303170 – lane=doing – Started implementation via workflow command
 - 2026-01-21T15:13:56Z – claude-sonnet-4-5 – shell_pid=303170 – lane=for_review – Ready for review: Claim and release actions implementation complete. All T012-T015 subtasks implemented with TypeScript compilation successful. Claim button added to list view with Actions column, release button added to detail view with status display, both wired to useCases hook handlers with error handling. UI updates immediately after operations. All functional requirements FR-002, FR-006-010 implemented.
+- 2026-01-21T15:28:37Z – claude-sonnet-4-5 – shell_pid=311159 – lane=doing – Started review via workflow command
