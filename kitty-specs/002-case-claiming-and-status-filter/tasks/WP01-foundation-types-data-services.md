@@ -9,12 +9,12 @@ subtasks:
   - "T006"
 title: "Foundation - Types, Data Model, and Services"
 phase: "Phase 1 - Foundation"
-lane: "doing"
+lane: "done"
 assignee: ""
 agent: "claude-sonnet-4-5"
 shell_pid: "294013"
-review_status: ""
-reviewed_by: ""
+review_status: "approved"
+reviewed_by: "Stewart Jeacocke"
 dependencies: []
 history:
   - timestamp: "2026-01-21T14:08:22Z"
@@ -717,3 +717,4 @@ spec-kitty implement WP01
 
 This will create a worktree at `.worktrees/002-case-claiming-and-status-filter-WP01/` branched from `master`.
 - 2026-01-21T14:41:26Z – claude-sonnet-4-5 – shell_pid=294013 – lane=doing – Started implementation via workflow command
+- 2026-01-21T15:05:20Z – claude-sonnet-4-5 – shell_pid=294013 – lane=done – Review passed: All type extensions (ClaimStatus, Officer, CaseClaim, StatusFilterValue) correctly implemented. Mock data has proper distribution (12 unclaimed, 4 claimed, 2 resolved). Service layer claim/release operations work correctly with in-memory state. useCases hook properly exposes handlers with optimistic updates. TypeScript compiles without errors. Backwards compatible with feature 001. Implementation includes two intelligent improvements over prompt spec (error throwing and optimistic updates). No issues found.
