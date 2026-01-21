@@ -30,7 +30,7 @@ description: "Work package task list for Case Claiming and Status Filter feature
 **Estimated Size**: ~350 lines
 
 ### Included Subtasks
-- [ ] T001 Extend `src/types/case.ts` with ClaimStatus, Officer, CaseClaim types
+- [x] T001 Extend `src/types/case.ts` with ClaimStatus, Officer, CaseClaim types
 - [ ] T002 [P] Extend `src/types/caseDisplay.ts` with StatusFilterValue and claim display fields
 - [ ] T003 Update `src/services/mockData.ts` with claim status data and currentOfficer
 - [ ] T004 Extend `src/utils/caseTransform.ts` to handle claim fields transformation
