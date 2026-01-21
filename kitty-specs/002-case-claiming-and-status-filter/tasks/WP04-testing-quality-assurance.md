@@ -10,10 +10,10 @@ subtasks:
   - "T022"
 title: "Testing & Quality Assurance"
 phase: "Phase 3 - Quality Assurance"
-lane: "planned"
+lane: "doing"
 assignee: ""
-agent: ""
-shell_pid: ""
+agent: "claude-sonnet-4-5"
+shell_pid: "377741"
 review_status: ""
 reviewed_by: ""
 dependencies: ["WP01", "WP02", "WP03"]
@@ -957,3 +957,4 @@ spec-kitty implement WP04 --base WP03
 ```
 
 This will create a worktree at `.worktrees/002-case-claiming-and-status-filter-WP04/` branched from the WP03 branch (which already includes WP01 and WP02 changes).
+- 2026-01-21T19:17:00Z – claude-sonnet-4-5 – shell_pid=377741 – lane=doing – Started implementation via workflow command
