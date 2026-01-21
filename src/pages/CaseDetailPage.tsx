@@ -4,13 +4,16 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { CaseDetail } from '../components/CaseDetail';
 import { TargetingCase } from '../types/case';
 import { caseService } from '../services/caseService';
+import { useCases } from '../hooks/useCases';
 
 export function CaseDetailPage() {
   const { caseId } = useParams<{ caseId: string }>();
+  const navigate = useNavigate();
+  const { handleReleaseCase } = useCases();
   const [targetingCase, setTargetingCase] = useState<TargetingCase | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -42,6 +45,18 @@ export function CaseDetailPage() {
     fetchCase();
   }, [caseId]);
 
+  const handleRelease = async (id: string) => {
+    try {
+      await handleReleaseCase(id);
+      // Success - navigate back to list
+      // Case will now appear in Unclaimed filter
+      navigate('/cases');
+    } catch (e) {
+      // FR-010: Handle error (case may have been released already)
+      alert('Failed to release case. It may have already been released.');
+    }
+  };
+
   return (
     <div style={{ maxWidth: '900px', margin: '0 auto', padding: '24px' }}>
       <nav style={{ marginBottom: '24px' }}>
@@ -63,7 +78,7 @@ export function CaseDetailPage() {
       <main>
         {loading && <LoadingState />}
         {error && <ErrorState message={error} />}
-        {targetingCase && <CaseDetail targetingCase={targetingCase} />}
+        {targetingCase && <CaseDetail targetingCase={targetingCase} onRelease={handleRelease} />}
       </main>
     </div>
   );

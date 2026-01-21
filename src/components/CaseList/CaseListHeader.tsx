@@ -29,14 +29,15 @@ export interface ColumnDef {
  * Includes both sortable and non-sortable columns.
  */
 export const COLUMNS: ColumnDef[] = [
-  { key: 'name', label: 'Name', width: '15%', sortable: true, ariaLabel: 'Name' },
-  { key: 'nationality', label: 'Nationality', width: '10%', sortable: true, ariaLabel: 'Nationality' },
-  { key: 'riskScore', label: 'Risk Score', width: '10%', sortable: true, ariaLabel: 'Risk score' },
-  { key: 'arrivalDateTime', label: 'Arrival', width: '15%', sortable: true, ariaLabel: 'Arrival date and time' },
-  { key: 'claimStatus', label: 'Status', width: '10%', sortable: false, ariaLabel: 'Claim status' },
-  { key: 'claimedByName', label: 'Claimed By', width: '12%', sortable: false, ariaLabel: 'Officer who claimed the case' },
-  { key: 'departurePort', label: 'From', width: '14%', sortable: true, ariaLabel: 'Departure port' },
-  { key: 'arrivalPort', label: 'To', width: '14%', sortable: true, ariaLabel: 'Arrival port' },
+  { key: 'name', label: 'Name', width: '14%', sortable: true, ariaLabel: 'Name' },
+  { key: 'nationality', label: 'Nationality', width: '9%', sortable: true, ariaLabel: 'Nationality' },
+  { key: 'riskScore', label: 'Risk Score', width: '9%', sortable: true, ariaLabel: 'Risk score' },
+  { key: 'arrivalDateTime', label: 'Arrival', width: '14%', sortable: true, ariaLabel: 'Arrival date and time' },
+  { key: 'claimStatus', label: 'Status', width: '9%', sortable: false, ariaLabel: 'Claim status' },
+  { key: 'claimedByName', label: 'Claimed By', width: '11%', sortable: false, ariaLabel: 'Officer who claimed the case' },
+  { key: 'departurePort', label: 'From', width: '12%', sortable: true, ariaLabel: 'Departure port' },
+  { key: 'arrivalPort', label: 'To', width: '12%', sortable: true, ariaLabel: 'Arrival port' },
+  { key: 'actions', label: 'Actions', width: '10%', sortable: false, ariaLabel: 'Actions for this case' },
 ];
 
 /**

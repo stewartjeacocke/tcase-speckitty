@@ -11,6 +11,8 @@ interface CaseListRowProps {
   caseItem: CaseListItem;
   /** Optional click handler for case selection */
   onClick?: (caseId: string) => void;
+  /** Handler for claiming a case */
+  onClaim?: (id: string) => void;
 }
 
 const cellStyle: React.CSSProperties = {
@@ -79,13 +81,20 @@ function getStatusBadgeStyle(claimStatus: string): React.CSSProperties {
  * Renders a single case row with all required data fields.
  * Supports keyboard navigation and shows missing data with distinct styling.
  */
-export function CaseListRow({ caseItem, onClick }: CaseListRowProps) {
+export function CaseListRow({ caseItem, onClick, onClaim }: CaseListRowProps) {
   const handleClick = () => onClick?.(caseItem.id);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       onClick?.(caseItem.id);
+    }
+  };
+
+  const handleClaimClick = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Prevent row click (navigation) when clicking button
+    if (onClaim) {
+      onClaim(caseItem.id);
     }
   };
 
@@ -133,6 +142,30 @@ export function CaseListRow({ caseItem, onClick }: CaseListRowProps) {
           {caseItem.arrivalPort}
         </span>
       </td>
+      {/* Actions cell - only show claim button for unclaimed cases (FR-008) */}
+      <td style={{ ...cellStyle, textAlign: 'center' }}>
+        {caseItem.canClaim && (
+          <button
+            onClick={handleClaimClick}
+            style={claimButtonStyle}
+            aria-label={`Claim case for ${caseItem.name}`}
+          >
+            Claim
+          </button>
+        )}
+      </td>
     </tr>
   );
 }
+
+const claimButtonStyle: React.CSSProperties = {
+  padding: '4px 12px',
+  fontSize: '13px',
+  fontWeight: 500,
+  color: '#1976d2',
+  backgroundColor: '#fff',
+  border: '1px solid #1976d2',
+  borderRadius: '4px',
+  cursor: 'pointer',
+  transition: 'background-color 0.2s',
+};

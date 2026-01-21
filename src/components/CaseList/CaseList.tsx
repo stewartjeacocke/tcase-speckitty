@@ -20,6 +20,8 @@ interface CaseListProps {
   onCaseSelect?: (caseId: string) => void;
   /** Filter cases by claim status */
   filter: StatusFilterValue;
+  /** Handler for claiming a case */
+  onClaim?: (id: string) => void;
 }
 
 /**
@@ -62,7 +64,7 @@ function getColumnLabel(column: SortableColumn): string {
  * - Empty: Shows empty state message
  * - Data: Renders sorted case table with toolbar
  */
-export function CaseList({ onCaseSelect, filter }: CaseListProps) {
+export function CaseList({ onCaseSelect, filter, onClaim }: CaseListProps) {
   const { cases, loading, error } = useCases();
   const [resetHovered, setResetHovered] = useState(false);
 
@@ -147,7 +149,7 @@ export function CaseList({ onCaseSelect, filter }: CaseListProps) {
         <CaseListHeader sortConfig={sortConfig} onSortChange={setSortColumn} />
         <tbody>
           {sortedCases.map((item) => (
-            <CaseListRow key={item.id} caseItem={item} onClick={onCaseSelect} />
+            <CaseListRow key={item.id} caseItem={item} onClick={onCaseSelect} onClaim={onClaim} />
           ))}
         </tbody>
       </table>
