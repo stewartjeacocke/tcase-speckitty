@@ -8,12 +8,12 @@ subtasks:
   - "T011"
 title: "User Stories 2 & 3 - Status Filter and Display"
 phase: "Phase 2 - UI Implementation"
-lane: "doing"
+lane: "done"
 assignee: ""
 agent: "claude-sonnet-4-5"
 shell_pid: "300331"
-review_status: ""
-reviewed_by: ""
+review_status: "approved"
+reviewed_by: "Stewart Jeacocke"
 dependencies: ["WP01"]
 history:
   - timestamp: "2026-01-21T14:08:22Z"
@@ -628,3 +628,4 @@ This will create a worktree at `.worktrees/002-case-claiming-and-status-filter-W
 - 2026-01-21T14:53:17Z – claude-sonnet-4-5 – shell_pid=298124 – lane=doing – Started implementation via workflow command
 - 2026-01-21T14:57:38Z – claude-sonnet-4-5 – shell_pid=298124 – lane=for_review – Ready for review: Status filter and display implementation complete. All T007-T011 subtasks implemented with TypeScript compilation successful. StatusFilter component with 4 options, filter state management in page, filtering logic in CaseList, Status/Claimed By columns added to header and rows with color-coded badges.
 - 2026-01-21T14:58:58Z – claude-sonnet-4-5 – shell_pid=300331 – lane=doing – Started review via workflow command
+- 2026-01-21T15:01:40Z – claude-sonnet-4-5 – shell_pid=300331 – lane=done – Review passed: All functional requirements (FR-001, FR-003, FR-004, FR-005) implemented correctly. StatusFilter component with proper defaults, filtering logic correctly applied before sorting, Status and Claimed By columns added to table with color-coded badges (gray/blue/green), officer names displayed. TypeScript compiles without errors. Code quality excellent with proper accessibility (ARIA labels). User Stories 2 & 3 fully satisfied. No issues found.
